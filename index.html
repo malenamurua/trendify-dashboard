@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Trendify Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    
+
+    <aside class="sidebar">
+
+        <h2 class="logo">
+            Trendify
+        </h2>
+
+        <nav>
+
+            <ul>
+    <li data-section="dashboard" class="active"><i class="fa-solid fa-chart-line"></i> Dashboard</li>
+    <li data-section="productos"><i class="fa-solid fa-box"></i> Productos</li>
+    <li data-section="pedidos"><i class="fa-solid fa-cart-shopping"></i> Pedidos</li>
+    <li data-section="clientes"><i class="fa-solid fa-users"></i> Clientes</li>
+    <li data-section="facturacion"><i class="fa-solid fa-wallet"></i> Facturación</li>
+    <li data-section="reportes"><i class="fa-solid fa-chart-pie"></i> Reportes</li>
+    <li data-section="configuracion"><i class="fa-solid fa-gear"></i> Configuración</li>
+</ul>
+
+        </nav>
+
+    </aside>
+
+    
+
+    <main class="main-content">
+
+        
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button id="menu-btn" aria-label="Abrir menú">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <h1 id="page-title">
+                    Dashboard
+                </h1>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <button id="theme-btn">
+                    🌙
+                </button>
+
+                <img src="https://i.pravatar.cc/45"
+                alt="Perfil">
+
+            </div>
+
+        </header>
+
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        
+
+        <div class="content-section active" id="section-dashboard">
+
+            
+
+            
+
+            <section class="cards">
+
+                <div class="card">
+                    <div class="card-top">
+                        <h3>Facturación</h3>
+                        <i class="fa-solid fa-dollar-sign blue"></i>
+                    </div>
+
+                    <h2>$82.450</h2>
+
+                    <p>+12% este mes</p>
+
+                </div>
+
+                <div class="card">
+                    <div class="card-top">
+                        <h3>Pedidos</h3>
+                        <i class="fa-solid fa-cart-shopping green"></i>
+                    </div>
+
+                    <h2>432</h2>
+
+                    <p>+8% este mes</p>
+
+                </div>
+
+                <div class="card">
+                    <div class="card-top">
+                        <h3>Clientes</h3>
+                        <i class="fa-solid fa-users orange"></i>
+                    </div>
+
+                    <h2>1.248</h2>
+
+                    <p>+15% este mes</p>
+
+                </div>
+
+                <div class="card">
+                    <div class="card-top">
+                        <h3>Devoluciones</h3>
+                        <i class="fa-solid fa-rotate-left red"></i>
+                    </div>
+
+                    <h2>18</h2>
+
+                    <p>-3% este mes</p>
+
+                </div>
+
+            </section>
+
+            
+
+            <section class="chart">
+
+                <div class="chart-header">
+
+                    <h2>Ventas Mensuales</h2>
+
+                </div>
+
+                <div class="chart-wrap">
+                    <canvas id="salesChart"></canvas>
+                </div>
+
+            </section>
+
+            
+
+            <section class="bottom-charts">
+
+                <div class="small-chart">
+
+                    <h2>Ventas por Categoría</h2>
+
+                    <div class="chart-wrap">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+
+                </div>
+
+                <div class="small-chart">
+
+                    <h2>Productos más vendidos</h2>
+
+                    <div class="chart-wrap">
+                        <canvas id="productsChart"></canvas>
+                    </div>
+
+                </div>
+
+            </section>
+
+            
+
+            <section class="table-section">
+
+                <h2>Últimos pedidos</h2>
+
+                <div class="table-scroll">
+<table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Pedido</th>
+
+                            <th>Cliente</th>
+
+                            <th>Producto</th>
+
+                            <th>Estado</th>
+
+                            <th>Total</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>#1001</td>
+
+                            <td>Sofía López</td>
+
+                            <td>Campera</td>
+
+                            <td><span class="status completed">Entregado</span></td>
+
+                            <td>$45.000</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>#1002</td>
+
+                            <td>Juan Pérez</td>
+
+                            <td>Remera</td>
+
+                            <td><span class="status pending">Pendiente</span></td>
+
+                            <td>$18.500</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>#1003</td>
+
+                            <td>Martina Ruiz</td>
+
+                            <td>Zapatillas</td>
+
+                            <td><span class="status completed">Entregado</span></td>
+
+                            <td>$62.300</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>#1004</td>
+
+                            <td>Lucas Díaz</td>
+
+                            <td>Jean</td>
+
+                            <td><span class="status cancelled">Cancelado</span></td>
+
+                            <td>$35.200</td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+</div>
+
+            </section>
+
+        </div>
+
+        
+
+        <div class="content-section" id="section-productos">
+
+            <section class="products-toolbar">
+
+                <input type="text" id="product-search" placeholder="Buscar producto...">
+
+                <select id="product-filter">
+                    <option value="todas">Todas las categorías</option>
+                    <option value="remeras">Remeras</option>
+                    <option value="pantalones">Pantalones</option>
+                    <option value="camperas">Camperas</option>
+                    <option value="zapatillas">Zapatillas</option>
+                </select>
+
+            </section>
+
+            <section class="products-grid" id="products-grid">
+                
+            </section>
+
+        </div>
+
+        
+
+        <div class="content-section" id="section-pedidos">
+
+            <section class="products-toolbar">
+
+                <input type="text" id="order-search" placeholder="Buscar por cliente o número de pedido...">
+
+                <select id="order-filter">
+                    <option value="todos">Todos los estados</option>
+                    <option value="completed">Entregado</option>
+                    <option value="pending">Pendiente</option>
+                    <option value="cancelled">Cancelado</option>
+                </select>
+
+            </section>
+
+            <section class="table-section">
+
+                <h2>Todos los pedidos</h2>
+
+                <div class="table-scroll">
+<table>
+
+                    <thead>
+                        <tr>
+                            <th>Pedido</th>
+                            <th>Cliente</th>
+                            <th>Producto</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="orders-table-body">
+                        
+                    </tbody>
+
+                </table>
+</div>
+
+            </section>
+
+        </div>
+
+        
+
+        <div class="content-section" id="section-clientes">
+
+            <section class="products-toolbar">
+
+                <input type="text" id="client-search" placeholder="Buscar cliente...">
+
+            </section>
+
+            <section class="clients-grid" id="clients-grid">
+                
+            </section>
+
+        </div>
+
+        
+
+        <div class="content-section" id="section-facturacion">
+
+            <section class="cards">
+
+                <div class="card">
+                    <div class="card-top">
+                        <h3>Facturado (mes)</h3>
+                        <i class="fa-solid fa-dollar-sign blue"></i>
+                    </div>
+                    <h2>$82.450</h2>
+                    <p>+12% este mes</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-top">
+                        <h3>Cobrado</h3>
+                        <i class="fa-solid fa-check green"></i>
+                    </div>
+                    <h2>$71.200</h2>
+                    <p>86% del total</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-top">
+                        <h3>Pendiente de cobro</h3>
+                        <i class="fa-solid fa-hourglass-half orange"></i>
+                    </div>
+                    <h2>$11.250</h2>
+                    <p>14% del total</p>
+                </div>
+
+            </section>
+
+            <section class="table-section">
+
+                <h2>Facturas</h2>
+
+                <div class="table-scroll">
+<table>
+
+                    <thead>
+                        <tr>
+                            <th>Factura</th>
+                            <th>Cliente</th>
+                            <th>Emisión</th>
+                            <th>Vencimiento</th>
+                            <th>Estado</th>
+                            <th>Monto</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>#F-2001</td>
+                            <td>Sofía López</td>
+                            <td>01/07/2026</td>
+                            <td>15/07/2026</td>
+                            <td><span class="status completed">Pagada</span></td>
+                            <td>$45.000</td>
+                        </tr>
+                        <tr>
+                            <td>#F-2002</td>
+                            <td>Juan Pérez</td>
+                            <td>02/07/2026</td>
+                            <td>16/07/2026</td>
+                            <td><span class="status pending">Pendiente</span></td>
+                            <td>$18.500</td>
+                        </tr>
+                        <tr>
+                            <td>#F-2003</td>
+                            <td>Martina Ruiz</td>
+                            <td>03/07/2026</td>
+                            <td>17/07/2026</td>
+                            <td><span class="status completed">Pagada</span></td>
+                            <td>$62.300</td>
+                        </tr>
+                        <tr>
+                            <td>#F-2004</td>
+                            <td>Lucas Díaz</td>
+                            <td>04/07/2026</td>
+                            <td>18/07/2026</td>
+                            <td><span class="status cancelled">Vencida</span></td>
+                            <td>$35.200</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+</div>
+
+            </section>
+
+        </div>
+
+        
+
+        <div class="content-section" id="section-reportes">
+
+            <section class="cards">
+
+                <div class="card">
+                    <div class="card-top">
+                        <h3>Ticket promedio</h3>
+                        <i class="fa-solid fa-receipt blue"></i>
+                    </div>
+                    <h2>$4.850</h2>
+                    <p>+5% vs mes anterior</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-top">
+                        <h3>Tasa de conversión</h3>
+                        <i class="fa-solid fa-arrow-trend-up green"></i>
+                    </div>
+                    <h2>3.2%</h2>
+                    <p>+0.4pp vs mes anterior</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-top">
+                        <h3>Clientes nuevos</h3>
+                        <i class="fa-solid fa-user-plus orange"></i>
+                    </div>
+                    <h2>96</h2>
+                    <p>+15% vs mes anterior</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-top">
+                        <h3>Tasa de devolución</h3>
+                        <i class="fa-solid fa-rotate-left red"></i>
+                    </div>
+                    <h2>4.1%</h2>
+                    <p>-1% vs mes anterior</p>
+                </div>
+
+            </section>
+
+            <section class="chart">
+
+                <div class="chart-header">
+                    <h2>Evolución de ventas</h2>
+                </div>
+
+                <div class="chart-wrap">
+                    <canvas id="reportChart"></canvas>
+                </div>
+
+            </section>
+
+            <section class="table-section">
+                <h2>Resumen del período</h2>
+                <p style="color:var(--text-light); line-height:1.8;">
+                    Este mes se registraron <strong>432 pedidos</strong> por un total de <strong>$82.450</strong>,
+                    con un ticket promedio de <strong>$4.850</strong>. La categoría más vendida fue
+                    <strong>Indumentaria</strong>, seguida de <strong>Zapatillas</strong>. La tasa de devoluciones
+                    bajó un punto respecto al mes anterior.
+                </p>
+            </section>
+
+        </div>
+
+        
+
+        <div class="content-section" id="section-configuracion">
+
+            <section class="table-section">
+
+                <h2>Perfil</h2>
+
+                <form class="settings-form" id="settings-form">
+
+                    <div class="form-group">
+                        <label for="setting-name">Nombre de la tienda</label>
+                        <input type="text" id="setting-name" value="Trendify">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="setting-email">Email de contacto</label>
+                        <input type="email" id="setting-email" value="contacto@trendify.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="setting-currency">Moneda</label>
+                        <select id="setting-currency">
+                            <option value="ars">Peso argentino (ARS)</option>
+                            <option value="usd">Dólar (USD)</option>
+                            <option value="eur">Euro (EUR)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group toggle-group">
+                        <label for="setting-notifications">Notificaciones por email</label>
+                        <input type="checkbox" id="setting-notifications" checked>
+                    </div>
+
+                    <div class="form-group toggle-group">
+                        <label for="setting-dark-default">Modo oscuro por defecto</label>
+                        <input type="checkbox" id="setting-dark-default">
+                    </div>
+
+                    <button type="submit" class="save-btn">Guardar cambios</button>
+
+                    <p class="settings-saved-msg" id="settings-saved-msg">Cambios guardados ✓</p>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>
